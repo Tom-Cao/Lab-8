@@ -110,7 +110,7 @@ function fetchClimateData(climateID) {
   // Introduced a 'year' variable (currently 2025) and filtered results by adding LOCAL_YEAR=<year> to the API URL.
   let year = 2025;
   const apiURL = `
-    https://api.weather.gc.ca/collections/climate-daily/items?
+    https://api.weather.gc.ca/collections/cl  imate-daily/items?
     limit=10&sortby=-LOCAL_DATE&CLIMATE_IDENTIFIER=${climateID}&LOCAL_YEAR=${year}
   `.replace(/\s+/g, "");
 
@@ -134,17 +134,20 @@ function fetchClimateData(climateID) {
       // Added a third console.log to output TOTAL_PRECIPITATION (in millimetres) from the Climate Daily API response
       console.log("Total Precip (mm):", props.TOTAL_PRECIPITATION);
 
-      // Q9
+      // Q9: 
+      // Only display values if not null; include individual rain and snow when available
       const container = document.getElementById("climate-data");
       let html = "";
 
-      html += `<p><strong>Date:</strong> ${props.LOCAL_DATE}</p>`;
-      html += `<p><strong>Max Temp:</strong> ${
-        props.MAX_TEMPERATURE + " °C"
-      }</p>`;
-      html += `<p><strong>Min Temp:</strong> ${
-        props.MIN_TEMPERATURE + " °C"
-      }</p>`;
+      if (props.LOCAL_DATE !== null) {
+        html += `<p><strong>Date:</strong> ${props.LOCAL_DATE}</p>`;
+      }
+      if (props.MAX_TEMPERATURE !== null) {
+        html += `<p><strong>Max Temp:</strong> ${props.MAX_TEMPERATURE} °C</p>`;
+      }
+      if (props.MIN_TEMPERATURE !== null) {
+        html += `<p><strong>Min Temp:</strong> ${props.MIN_TEMPERATURE} °C</p>`;
+      }
 
       let precipHTML = "";
       if (props.TOTAL_PRECIPITATION !== null) {
